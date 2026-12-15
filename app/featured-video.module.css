@@ -1,0 +1,81 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  grid-template-areas: 'media copy';
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  min-width: 0;
+  margin: 0 0 32px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+.copy {
+  grid-area: copy;
+  min-width: 0;
+  max-width: 560px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.card .title {
+  margin: 0;
+  font: 700 clamp(28px, 3vw, 40px)/1.12 'Playfair Display', serif;
+  letter-spacing: -.035em;
+}
+
+.description {
+  margin: 18px 0 0;
+  color: #604637;
+  font-size: 17px;
+}
+
+.details {
+  margin: 20px 0 0;
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.media {
+  grid-area: media;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.player {
+  display: block;
+  width: min(100%, 360px, 39.375svh);
+  height: auto;
+  max-height: 70svh;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--brown);
+}
+
+.player:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'media';
+    gap: 24px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+}
